@@ -1,0 +1,59 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Frontend: owner-aware gallery + per-owner delete",
+  "requirements": [
+    {
+      "id": "REQ-4",
+      "summary": "Update gallery fetching/types to consume listImages tuples (id + owner + blob) and keep existing gallery states working.",
+      "acceptanceCriteria": [
+        "The gallery still shows all uploaded images with the same loading/error/empty states as before.",
+        "No TypeScript errors remain related to the changed gallery data type."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useGalleryImages.ts",
+          "operation": "modify",
+          "description": "Update the React Query gallery query to return a typed list of gallery items derived from the backend listImages tuple shape (id + owner principal + ExternalBlob), preserving reverse (newest-first) ordering. Verify the component's usage instructions before implementing (blob-storage: use ExternalBlob.getDirectURL for rendering)."
+        },
+        {
+          "path": "frontend/src/components/gallery/GalleryGrid.tsx",
+          "operation": "modify",
+          "description": "Refactor GalleryGrid and GalleryItem props/state to use the new gallery item type (including id/owner/blob) while preserving the same loading/error/empty UI states and image rendering behavior via ExternalBlob.getDirectURL. Verify the component's usage instructions before implementing (blob-storage ExternalBlob rendering)."
+        },
+        {
+          "path": "frontend/src/components/gallery/ImagePreviewDialog.tsx",
+          "operation": "modify",
+          "description": "Adjust ImagePreviewDialog props to accept the new gallery item shape (or accept ExternalBlob extracted from it) so preview continues to work after the gallery type change. Verify the component's usage instructions before implementing (blob-storage ExternalBlob rendering)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Add an owner-only Delete action in the gallery with confirmation, deletion call, React Query refresh, and clear error messaging.",
+      "acceptanceCriteria": [
+        "For an image owned by the logged-in user, a Delete action is available (not shown for non-owned images).",
+        "Clicking Delete prompts the user to confirm before deleting.",
+        "On successful deletion, the image disappears from the gallery without a full page reload (React Query invalidation/refetch is used).",
+        "If deletion fails (not authorized / not found / other), the UI shows a clear English error message and the gallery remains consistent."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useDeleteImage.ts",
+          "operation": "create",
+          "description": "Create a React Query mutation hook that calls actor.deleteImage(id) and invalidates the ['gallery-images'] query on success; surface failures to the caller for UI messaging. (No component usage required here.)"
+        },
+        {
+          "path": "frontend/src/components/gallery/GalleryGrid.tsx",
+          "operation": "modify",
+          "description": "Add an owner-only Delete control per image: compute ownership by comparing the tuple owner Principal string to the current identity principal from useInternetIdentity; hide/disable the control when not owner or not authenticated. On click, prompt confirmation (e.g., confirmation dialog) then trigger delete mutation; show an in-UI English error message on failure and keep the grid consistent; disable the specific Delete action while the mutation is in-flight; on success rely on React Query invalidation/refetch (no full reload). Verify the component's usage instructions before implementing (authorization: principal comparisons on UI side; blob-storage for ExternalBlob rendering)."
+        },
+        {
+          "path": "frontend/src/components/gallery/ImagePreviewDialog.tsx",
+          "operation": "modify",
+          "description": "If the preview dialog is opened from a gallery item (now with id/owner/blob), ensure it can still display the image and (optionally) include/align with the same owner-only Delete behavior or remain view-only without breaking ownership logic. Verify the component's usage instructions before implementing (authorization principal comparison; blob-storage ExternalBlob rendering)."
+        }
+      ]
+    }
+  ]
+}

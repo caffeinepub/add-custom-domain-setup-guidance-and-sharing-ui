@@ -1,0 +1,14 @@
+{
+  "frontend/src/App.tsx": "Main application component with header (including Custom Domain button), upload section, gallery section, footer, and integrated CustomDomainHelpModal using correct prop names (open/onOpenChange).",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for uploading images and fetching the gallery list with proper cache invalidation.",
+  "frontend/src/hooks/useUploadImage.ts": "Custom React Query mutation hook for uploading images to the backend with automatic gallery refresh on success.",
+  "frontend/src/hooks/useGalleryImages.ts": "React Query hook that fetches gallery images as typed objects (id, owner, blob) in reverse chronological order, importing Principal from @dfinity/principal package.",
+  "frontend/src/components/upload/ImageUploadCard.tsx": "Upload component with file picker, preview, validation, progress tracking, and status feedback for image uploads.",
+  "frontend/src/components/gallery/GalleryGrid.tsx": "Responsive grid component displaying gallery images with owner-only delete buttons, confirmation dialogs, and proper error handling with toast notifications.",
+  "frontend/src/components/gallery/ImagePreviewDialog.tsx": "Full-screen modal for image preview with owner-only delete action, confirmation dialog, and keyboard navigation support.",
+  "frontend/src/lib/imageValidation.ts": "Client-side validation utilities for checking image file types and size limits with user-friendly error messages.",
+  "frontend/src/index.css": "Global styles with warm earthy OKLCH color palette (avoiding blue/purple) for both light and dark modes.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with custom color tokens, Inter font family, and design system utilities.",
+  "frontend/src/components/help/CustomDomainHelpModal.tsx": "Dismissible modal component that displays custom domain setup instructions and a share section with one-click URL copy-to-clipboard functionality with visible success/error feedback.",
+  "frontend/src/hooks/useDeleteImage.ts": "React Query mutation hook for deleting images by ID with automatic gallery cache invalidation on success."
+}

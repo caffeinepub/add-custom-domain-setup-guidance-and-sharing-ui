@@ -1,2 +1,3 @@
-# add-custom-domain-setup-guidance-and-sharing-ui
-Exported from Caffeine project: Allow uploaders to delete their own photos
+## 
+
+To run app build and run docker image: `docker build -t app . docker run -it --network host app`

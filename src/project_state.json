@@ -1,0 +1,61 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "New project",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-update-the-frontend-gallery-data-fetching-to-use-the-new-updated-backend-listing-shape-including-id-owner-and-adjust-gallery-components-to-work-with-that-new-type",
+      "title": "Update the frontend gallery data fetching to use the new/updated backend listing shape (including id + owner) and adjust gallery components to work with that new type.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-frontend-delete-control-that-is-only-visible-enabled-for-images-owned-by-the-currently-authenticated-user-when-invoked-it-must-prompt-for-confirmation-and-then-call-the-backend-delete-api-refresh-the-gallery-and-show-an-error-message-if-deletion-fails",
+      "title": "Add a frontend delete control that is only visible/enabled for images owned by the currently authenticated user; when invoked, it must prompt for confirmation and then call the backend delete API, refresh the gallery, and show an error message if deletion fails.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Allow users who uploaded photos to delete their own uploaded photos",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Update the backend image storage model to record an owner (uploader) principal for each uploaded image, based on the `caller` of the upload request.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Add a backend API to delete an image by id that only succeeds when the current `caller` is the same principal as the image’s recorded owner; return a clear error when the image does not exist or when the caller is not authorized.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Expose enough data from the backend listing API for the frontend to determine per-image ownership (at minimum: image id and owner principal, alongside the image blob data needed by the current gallery).",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Allow uploaders to delete their own photos",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

@@ -1,0 +1,118 @@
+{
+  "kind": "build_request",
+  "title": "Allow uploaders to delete their own photos",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Update the backend image storage model to record an owner (uploader) principal for each uploaded image, based on the `caller` of the upload request.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "ARE YOU ABLE TO MAKE A VESION WHERE PEOPLE WHO UPLOADED THE PHOTOS CAN DELETE THEM"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each stored image record includes an immutable `owner` value derived from the upload call’s `caller`.",
+        "Existing backend functionality for uploading and listing images continues to work with the updated storage model (via updated or additional APIs)."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Add a backend API to delete an image by id that only succeeds when the current `caller` is the same principal as the image’s recorded owner; return a clear error when the image does not exist or when the caller is not authorized.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "ARE YOU ABLE TO MAKE A VESION WHERE PEOPLE WHO UPLOADED THE PHOTOS CAN DELETE THEM"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Deleting an existing image as its owner removes it from storage and it no longer appears in subsequent list results.",
+        "Attempting to delete a non-existent image returns a non-success response indicating not found.",
+        "Attempting to delete an image as a non-owner returns a non-success response indicating not authorized."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Expose enough data from the backend listing API for the frontend to determine per-image ownership (at minimum: image id and owner principal, alongside the image blob data needed by the current gallery).",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "ARE YOU ABLE TO MAKE A VESION WHERE PEOPLE WHO UPLOADED THE PHOTOS CAN DELETE THEM"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The frontend can render the gallery and also know, for each image, whether the currently authenticated principal is the owner.",
+        "The listing API remains query-based and is usable with React Query polling/refetch patterns (no breaking runtime errors in the frontend after update)."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Update the frontend gallery data fetching to use the new/updated backend listing shape (including id + owner) and adjust gallery components to work with that new type.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "ARE YOU ABLE TO MAKE A VESION WHERE PEOPLE WHO UPLOADED THE PHOTOS CAN DELETE THEM"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The gallery still shows all uploaded images with the same loading/error/empty states as before.",
+        "No TypeScript errors remain related to the changed gallery data type."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Add a frontend delete control that is only visible/enabled for images owned by the currently authenticated user; when invoked, it must prompt for confirmation and then call the backend delete API, refresh the gallery, and show an error message if deletion fails.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "ARE YOU ABLE TO MAKE A VESION WHERE PEOPLE WHO UPLOADED THE PHOTOS CAN DELETE THEM"
+        ]
+      },
+      "acceptanceCriteria": [
+        "For an image owned by the logged-in user, a Delete action is available (not shown for non-owned images).",
+        "Clicking Delete prompts the user to confirm before deleting.",
+        "On successful deletion, the image disappears from the gallery without a full page reload (React Query invalidation/refetch is used).",
+        "If deletion fails (not authorized / not found / other), the UI shows a clear English error message and the gallery remains consistent."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor in backend/main.mo (no additional backend services).",
+    "Do not edit frontend immutable paths: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui."
+  ],
+  "nonGoals": [
+    "Adding admin/moderator deletion for all users’ images.",
+    "Adding third-party authentication providers (only Internet Identity is in scope).",
+    "Implementing real-time updates (WebSockets/push)."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

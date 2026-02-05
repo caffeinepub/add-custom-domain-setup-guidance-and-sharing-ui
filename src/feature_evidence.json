@@ -1,0 +1,49 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-update-the-frontend-gallery-data-fetching-to-use-the-new-updated-backend-listing-shape-including-id-owner-and-adjust-gallery-components-to-work-with-that-new-type",
+      "featureTitle": "Update the frontend gallery data fetching to use the new/updated backend listing shape (including id + owner) and adjust gallery components to work with that new type.",
+      "files": [
+        "frontend/src/components/gallery/GalleryGrid.tsx",
+        "frontend/src/components/gallery/ImagePreviewDialog.tsx",
+        "frontend/src/hooks/useGalleryImages.ts"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-a-frontend-delete-control-that-is-only-visible-enabled-for-images-owned-by-the-currently-authenticated-user-when-invoked-it-must-prompt-for-confirmation-and-then-call-the-backend-delete-api-refresh-the-gallery-and-show-an-error-message-if-deletion-fails",
+      "featureTitle": "Add a frontend delete control that is only visible/enabled for images owned by the currently authenticated user; when invoked, it must prompt for confirmation and then call the backend delete API, refresh the gallery, and show an error message if deletion fails.",
+      "files": [
+        "frontend/src/components/gallery/GalleryGrid.tsx",
+        "frontend/src/components/gallery/ImagePreviewDialog.tsx",
+        "frontend/src/hooks/useDeleteImage.ts"
+      ],
+      "components": [
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0",
+        "authorization@4.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
